@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glass Morphism Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 40px;
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .form {
+            border-radius: 52% 48% 33% 67% / 38% 45% 55% 62%;
+            box-shadow: inset 20px 20px 20px rgba(0, 0, 0, 0.05),
+                inset 25px 35px 20px rgba(0, 0, 0, 0.05),
+                inset 25px 30px 30px rgba(0, 0, 0, 0.05),
+                inset -20px -20px 25px rgba(255, 255, 255, 0.9);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
+            backdrop-filter: blur(10px);
+            transition: all ease 0.5s;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .form::before {
+            content: '';
+            position: absolute;
+            background-color: #fff;
+            width: 5%;
+            height: 0;
+            padding-bottom: 5%;
+            left: 25%;
+            top: 25%;
+            transform: skew(10deg, 0deg);
+            border-radius: 50%;
+            opacity: 0.5;
+            transition: all ease 0.5s;
+        }
+
+        .form::after {
+            content: '';
+            position: absolute;
+            background-color: #fff;
+            width: 10%;
+            height: 0;
+            padding-bottom: 10%;
+            left: 15%;
+            top: 15%;
+            transform: skew(10deg, 0deg);
+            border-radius: 50%;
+            opacity: 0.9;
+            transition: all ease 0.5s;
+        }
+
+        .form:hover {
+            border-radius: 50%;
+        }
+
+        .form:hover::before {
+            transform: skew(0deg, 0deg) translate(50%, 10%);
+        }
+
+        .form:hover::after {
+            transform: skew(0deg, 0deg) translate(50%, 10%);
+        }
+
+        .login-box {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            padding: 80px 60px;
+        }
+
+        .login-box h1 {
+            color: #333;
+            margin: 0;
+            font-size: 2rem;
+            font-weight: 600;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .login-box form {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            width: 100%;
+        }
+
+        input {
+            border: none;
+            font-family: 'Arial', sans-serif;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            background-color: transparent;
+            outline: none;
+            color: #333;
+            font-weight: 550;
+            width: 100%;
+        }
+
+        input::placeholder {
+            font-size: 14px;
+            color: rgba(0, 0, 0, 0.4);
+            font-weight: 500;
+        }
+
+        .input-box {
+            width: 250px;
+            border-radius: 25px;
+            box-shadow: 15px 15px 10px rgba(0, 0, 0, 0.05),
+                15px 10px 15px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .input-box input {
+            font-size: 16px;
+            padding: 12px 20px;
+            width: 100%;
+        }
+
+        .input-box input[type="text"],
+        .input-box input[type="password"] {
+            box-shadow: inset 2px 5px 10px rgba(0, 0, 0, 0.1),
+                inset -2px -5px 10px rgba(255, 255, 255, 0.8);
+        }
+
+        .input-box input[type="submit"] {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            color: #fff;
+            box-shadow: inset 2px 5px 10px rgba(0, 0, 0, 0.1),
+                15px 15px 10px rgba(0, 0, 0, 0.05),
+                15px 10px 15px rgba(0, 0, 0, 0.03);
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .input-box input[type="submit"]:hover {
+            background: linear-gradient(135deg, #ee5a52, #ff6b6b);
+            transform: translateY(-2px);
+            box-shadow: inset 2px 5px 10px rgba(0, 0, 0, 0.1),
+                20px 20px 15px rgba(0, 0, 0, 0.08),
+                20px 15px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .input-box.btn {
+            width: 140px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .right {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 30px;
+        }
+
+        .satelite {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.35s ease;
+            position: relative;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .satelite::before {
+            content: '';
+            width: 14%;
+            height: 0;
+            padding-bottom: 12%;
+            background-color: #fff;
+            opacity: 0.5;
+            position: absolute;
+            top: 20%;
+            left: 24%;
+            border-radius: 50%;
+            transform: skew(-10deg, 0deg);
+            transition: all 0.35s ease;
+        }
+
+        .satelite:hover {
+            border-radius: 50%;
+            transform: scale(1.05);
+        }
+
+        .satelite:hover::before {
+            padding-bottom: 14%;
+            left: 20%;
+        }
+
+        .signup {
+            background: linear-gradient(135deg, #01b4ff, #0099cc);
+            border-radius: 49% 51% 52% 48% / 63% 59% 41% 37%;
+            box-shadow: inset 10px 10px 10px rgba(1, 180, 255, 0.05),
+                25px 35px 20px rgba(1, 180, 255, 0.05),
+                25px 30px 30px rgba(1, 180, 255, 0.1),
+                inset -10px -10px 15px rgba(255, 255, 255, 0.5);
+            height: 90px;
+            width: 90px;
+            align-self: flex-end;
+            padding: 20px;
+        }
+
+        .forget {
+            width: 130px;
+            height: 130px;
+            background: linear-gradient(135deg, #c61dff, #a316d9);
+            border-radius: 44% 56% 65% 35% / 57% 58% 42% 43%;
+            box-shadow: inset 10px 10px 10px rgba(190, 1, 254, 0.05),
+                inset 10px 10px 10px rgba(190, 1, 254, 0.05),
+                25px 35px 20px rgba(190, 1, 254, 0.1),
+                25px 30px 30px rgba(190, 1, 254, 0.1),
+                inset -10px -10px 15px rgba(255, 255, 255, 0.5);
+            padding: 25px;
+        }
+
+        .satelite span {
+            position: relative;
+            z-index: 2;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+                gap: 30px;
+            }
+            
+            .right {
+                align-items: center;
+                gap: 20px;
+            }
+            
+            .form {
+                width: 100%;
+                max-width: 400px;
+            }
+            
+            .login-box {
+                padding: 60px 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .login-box {
+                padding: 40px 30px;
+            }
+            
+            .input-box {
+                width: 220px;
+            }
+            
+            .signup, .forget {
+                transform: scale(0.9);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form">
+            <div class="login-box">
+                <h1>Sign in</h1>
+                <form action="">
+                    <div class="input-box">
+                        <input type="text" placeholder="Username">
+                    </div>
+                    <div class="input-box">
+                        <input type="password" placeholder="Password">
+                    </div>
+                    <div class="input-box btn">
+                        <input type="submit" value="LOGIN">
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <div class="right">
+            <div class="satelite signup">
+                <span>Sign up</span>
+            </div>
+            <div class="satelite forget">
+                <span>Forget</span>
+                <span>Password</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
